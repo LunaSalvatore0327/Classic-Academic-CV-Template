@@ -1,0 +1,203 @@
+% =========================================================================
+% Universal Classic Academic CV Template (Monochrome, Single-Column, A4)
+% Compatible with: Overleaf (pdfLaTeX / LuaLaTeX / XeLaTeX) & local TeX Live
+% Zero third-party classes or extra packages required.
+% =========================================================================
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper,top=15mm,bottom=16mm,left=17mm,right=17mm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+% ==================== BASIC CONFIG (EDIT HERE) ====================
+\newcommand{\cvname}{Your Full Name}
+\newcommand{\cvlocation}{City, Country}
+\newcommand{\cvemail}{your.email@example.com}
+\newcommand{\cvphone}{+00 000 0000 0000}
+\newcommand{\cvwebsite}{github.com/yourusername}
+\newcommand{\cvwebsiteurl}{https://github.com/yourusername}
+
+% Target programme / role header (leave empty {} if not needed)
+\newcommand{\cvtarget}{Applicant for [Target Programme / Role], [Target University / Organisation]}
+\newcommand{\cvinterests}{[Topic 1], [Topic 2], [Topic 3] and [Topic 4].}
+
+% ==================== HYPERLINKS & PDF METADATA ====================
+\hypersetup{
+  colorlinks=true,
+  urlcolor=black,
+  linkcolor=black,
+  pdfauthor={\cvname},
+  pdftitle={\cvname\ - Curriculum Vitae}
+}
+
+% ==================== PAGE HEADERS & FOOTERS ====================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[C]{\small\textbf{\cvname}\ \ \textbar\ \ Curriculum Vitae}
+\fancyfoot[C]{\small\thepage}
+
+\fancypagestyle{firstpage}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[C]{\small\thepage}%
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\headheight}{13pt}
+
+% ==================== REUSABLE LAYOUT MACROS ====================
+% Section heading: Title Case bold + thin full-width black rule
+\newcommand{\cvsection}[1]{%
+  \vspace{6.5pt}%
+  {\normalsize\bfseries #1}\par
+  \vspace{1.5pt}%
+  \hrule height 0.5pt%
+  \vspace{4pt}%
+}
+
+% Standard 2-line entry:
+% \cventry{Organisation / Project Title}{Date Range}{Role / Degree / Link}{Location / Metadata}
+\newcommand{\cventry}[4]{%
+  \vspace{2.5pt}%
+  \textbf{#1} \hfill #2\par
+  \ifx&#3#4&\else
+    \vspace{-1pt}%
+    \textit{#3} \hfill \textit{#4}\par
+  \fi
+}
+
+% Compact single-line sub-heading (e.g., for grouped coursework)
+\newcommand{\cvsubhead}[1]{%
+  \vspace{2.5pt}%
+  \textbf{#1}\par
+}
+
+% Compact bullet list (no enumitem required)
+\newenvironment{cvlist}{%
+  \begin{list}{\textbullet}{%
+    \setlength{\leftmargin}{1.15em}%
+    \setlength{\itemsep}{1.2pt}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\topsep}{1.5pt}%
+    \setlength{\partopsep}{0pt}%
+  }%
+}{%
+  \end{list}%
+}
+
+% Skill row helper: \cvskill{Category}{Items}
+\newcommand{\cvskill}[2]{%
+  \textbf{#1:} #2\\[2pt]
+}
+
+\begin{document}
+\thispagestyle{firstpage}
+
+% ==================== CENTERED HEADER ====================
+\begin{center}
+  {\Large\bfseries \cvname}\\[3pt]
+  {\small
+    \cvlocation\ \ \textbar\
+    [\cvemail]\ \ \textbar\
+    \cvphone\ \ \textbar\
+    [\cvwebsite]
+  }
+\end{center}
+\vspace{2pt}
+
+% Optional target programme & research interests block
+\ifx\cvtarget\empty\else
+  \cvtarget\\
+\fi
+\ifx\cvinterests\empty\else
+  \textbf{Research interests:} \cvinterests
+\fi
+
+% ==================== EDUCATION ====================
+\cvsection{Education}
+
+\cventry{[University Name]}{[Month Year]--[Month Year]}{[Master's Degree Title, Major]}{[City, Country]}
+GPA: [X.XX/X.X] \ \textbar\ Rank: [X/XX]
+\begin{cvlist}
+  \item \textbf{Relevant courses:} [Course A] ([credits], [score]); [Course B] ([credits], [score]); [Course C] ([credits], [score]).
+  \item \textbf{Master's dissertation:} [One-sentence summary of scope, methodology and key focus.]
+\end{cvlist}
+
+\cventry{[Undergraduate University Name]}{[Month Year]--[Month Year]}{[Bachelor's Degree Title]}{[City, Country]}
+GPA: [X.XX/X.X] \ \textbar\ Rank: [X/XXX] \ \textbar\ [Earned/Required credits]
+\begin{cvlist}
+  \item \textbf{Relevant courses:} [Course 1] ([credits], [score]); [Course 2] ([credits], [score]); [Course 3] ([credits], [score]).
+  \item \textbf{Bachelor's thesis:} [One-sentence summary of analytical focus and corpus/method.]
+\end{cvlist}
+
+% ==================== SUPPLEMENTARY / TECHNICAL COURSEWORK ====================
+% Rename or remove this section depending on the target programme
+\cvsection{Supplementary Coursework}
+
+\cventry{[Institution / Platform Name]}{[Year]}{[Non-degree / Online Coursework]}{[Credits Status, e.g., Awarded: XX ECTS]}
+\begin{cvlist}
+  \item \textbf{[Course Title 1]} ([Course Code, Language/Topic]): [Credits]; [Grade]. [One-sentence highlight of what you built or learned.]
+  \item \textbf{[Course Title 2]} ([Course Code, Language/Topic]): [Credits]; [Grade or Pending status]. [Concrete project or method covered.]
+\end{cvlist}
+
+% ==================== RESEARCH AND TECHNICAL PROJECTS ====================
+\cvsection{Research and Technical Projects}
+
+\cventry{[Project Title 1 (Independent / Group Project)]}{[Year]}{[github.com/yourusername/repo-name]}{[Optional: Sample Size / Role]}
+\begin{cvlist}
+  \item [Action verb + method/tool + concrete input/dataset + objective.]
+  \item [Action verb + analytical comparison, evaluation or output produced.]
+\end{cvlist}
+
+% Tip: Insert \newpage before an entry if it splits awkwardly across pages.
+\cventry{[Project Title 2 (Research Project)]}{[Month Year]}{[Department / Institution]}{[Optional: n = XX participants]}
+\begin{cvlist}
+  \item [State your specific analytical or experimental contribution clearly.]
+  \item [Specify statistical methods, models, diagnostics or deliverables.]
+\end{cvlist}
+
+% ==================== PROFESSIONAL EXPERIENCE ====================
+\cvsection{Professional Experience}
+
+\cventry{[Organisation Name 1]}{[Month Year]--Present}{[Job Title], [City]}{}
+\begin{cvlist}
+  \item \textbf{[Key Responsibility / Focus Area (Date)]:} [Core responsibility, workload and concrete scope.]
+  \item \textbf{[Key Highlight / Project (Date)]:} [Concrete outcome relevant to your target programme or role.]
+\end{cvlist}
+
+\cventry{[Organisation Name 2]}{[Month Year]--[Month Year]}{[Internship / Freelance Role], [City]}{}
+\begin{cvlist}
+  \item \textbf{[Key Assignment / Focus Area (Date)]:} [Concrete scope, volume and domain-specific outcome.]
+  \item \textbf{[Second Assignment (Date)]:} [Concise, verifiable description.]
+\end{cvlist}
+
+% ==================== EXTRACURRICULAR / VOLUNTEER (OPTIONAL) ====================
+% Uncomment if needed:
+% \cvsection{Extracurricular Activities}
+% \cventry{[Organisation / Conference]}{[Month Year]--[Month Year]}{[Role, e.g., Volunteer / Teaching Assistant]}{[City]}
+% \begin{cvlist}
+%   \item [Concise description of responsibilities.]
+% \end{cvlist}
+
+% ==================== SKILLS AND QUALIFICATIONS ====================
+\cvsection{Skills and Qualifications}
+
+\cvskill{Programming and data}{[Languages, libraries, statistical tools, version control, typesetting]}
+\cvskill{Domain tools}{[Specialised software, workflows or methodologies]}
+\cvskill{Languages}{[Native language] (native); [Second language] ([Test \& score, Date]); [Additional language] ([level])}
+\textbf{Certifications:} [Professional certificates, levels and years].
+
+% ==================== AWARDS AND HONOURS ====================
+\cvsection{Awards and Honours}
+\begin{cvlist}
+  \item [Major Scholarship / Award], [Year] ([Awarding body; selectivity if helpful]).
+  \item [Honour Title], [Institution] ([Year]).
+  \item [Other scholarships or prizes]: [Award A] ([Year]); [Award B] ([Year]).
+\end{cvlist}
+
+\end{document}
